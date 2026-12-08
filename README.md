@@ -1,6 +1,6 @@
-# Sprint 2 — Modelo Lógico, SQL e Normalização
+# Sprint 2: Modelo Lógico, SQL e Normalização
 
-**Projeto:** Radar de Dados — streaming de filmes e séries
+**Projeto:** Radar de Dados, streaming de filmes e séries
 
 **SGBD:** PostgreSQL 14+
 **Sprint anterior (modelo conceitual):** [sprint1-radar-de-dados](https://github.com/LucasBorgesKrz/sprint1-radar-de-dados)
@@ -73,7 +73,7 @@ AVALIACOES_BRUTO(
 )
 ```
 
-### Passo 1 — Primeira Forma Normal (1FN)
+### Passo 1: Primeira Forma Normal (1FN)
 
 **Problema:** o bloco entre chaves é um **grupo repetitivo**. Um mesmo usuário aparece com várias avaliações dentro de uma única linha, então os atributos não são atômicos.
 
@@ -88,7 +88,7 @@ AVALIACAO_1FN(
 )
 ```
 
-### Passo 2 — Segunda Forma Normal (2FN)
+### Passo 2: Segunda Forma Normal (2FN)
 
 **Problema:** a 2FN exige que todo atributo não-chave dependa da chave **inteira**. Com PK composta, existem **dependências parciais**:
 
@@ -111,7 +111,7 @@ CONTEUDO(id_conteudo PK, titulo, genero, tipo, duracao)
 AVALIACAO(email_usuario PK/FK, id_conteudo PK/FK, data_avaliacao, nota, comentario)
 ```
 
-### Passo 3 — Terceira Forma Normal (3FN)
+### Passo 3: Terceira Forma Normal (3FN)
 
 A 3FN proíbe **dependência transitiva**: um atributo não-chave que depende de outro atributo não-chave (`chave → A → B`, com A e B não-chave). Verificamos cada tabela resultante do passo 2:
 
